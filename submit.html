@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#081426">
+    <meta name="description" content="Enter an optional campus network reading for SignalTruth.">
+    <title>Submit a reading | SignalTruth</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="config.js" defer></script>
+    <script src="submit.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="SignalTruth home">
+        <span class="brand-mark" aria-hidden="true">ST</span>
+        <span>Signal<span class="brand-accent">Truth</span></span>
+      </a>
+      <nav class="header-navigation" aria-label="Main navigation">
+        <a class="header-link" href="./">Campus map</a>
+        <a class="header-link is-current" href="submit.html" aria-current="page">Submit reading</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">COMMUNITY CONTRIBUTION</p>
+        <h1 id="page-title">Submit a reading</h1>
+        <p class="intro-copy">Share a connection check from a campus zone. Every reading is voluntary.</p>
+      </section>
+
+      <section class="form-layout" aria-label="Network reading form">
+        <div class="reading-card">
+          <h2>Connection details</h2>
+          <p class="form-intro">Enter the result from your own network test. Please don't include information about yourself.</p>
+
+          <form class="reading-form" id="reading-form">
+            <div class="form-field">
+              <label class="field-label" for="zone">Campus zone <span class="required-mark" aria-hidden="true">*</span></label>
+              <select class="field-control" id="zone" name="zone" required>
+                <option value="">Choose a campus zone</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label class="field-label" for="download-mbps">Download speed <span class="required-mark" aria-hidden="true">*</span></label>
+              <div class="unit-control">
+                <input class="field-control" id="download-mbps" name="downloadMbps" type="number" min="0" max="2000" step="any" inputmode="decimal" placeholder="e.g. 42.5" required aria-describedby="download-help">
+                <span class="field-unit" aria-hidden="true">Mbps</span>
+              </div>
+              <p class="field-help" id="download-help">A number from 0 to 2000 Mbps.</p>
+            </div>
+
+            <div class="form-field">
+              <label class="field-label" for="latency-ms">Latency <span class="required-mark" aria-hidden="true">*</span></label>
+              <div class="unit-control">
+                <input class="field-control" id="latency-ms" name="latencyMs" type="number" min="1" max="5000" step="any" inputmode="decimal" placeholder="e.g. 35" required aria-describedby="latency-help">
+                <span class="field-unit" aria-hidden="true">ms</span>
+              </div>
+              <p class="field-help" id="latency-help">A number from 1 to 5000 milliseconds.</p>
+            </div>
+
+            <div class="form-field">
+              <label class="field-label" for="network-type">Network type <span class="required-mark" aria-hidden="true">*</span></label>
+              <select class="field-control" id="network-type" name="networkType" required>
+                <option value="">Choose a network type</option>
+                <option value="Wi-Fi">Wi-Fi</option>
+                <option value="Mobile data">Mobile data</option>
+                <option value="Unknown">Unknown</option>
+              </select>
+            </div>
+
+            <label class="consent-control" for="consent">
+              <input id="consent" name="consent" type="checkbox" required>
+              <span class="consent-copy">
+                <strong>I agree to contribute this reading</strong>
+                I understand a reading is intended to be shared with the campus connectivity dataset.
+              </span>
+            </label>
+
+            <button class="form-submit" type="submit">Review reading</button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <aside class="privacy-card" aria-labelledby="privacy-heading">
+          <p class="eyebrow">YOUR PRIVACY</p>
+          <h2 id="privacy-heading">Only the connection reading</h2>
+          <ul>
+            <li>No name, email address, or phone number is requested.</li>
+            <li>No GPS or precise location is collected. Select a broad campus zone yourself.</li>
+            <li>Your reading is optional. Only submit results you are comfortable contributing.</li>
+          </ul>
+          <p class="form-notice">This form currently checks your entries in this browser only. It does not send or save a reading. Database submission and its five-minute cooldown will be added with the storage step.</p>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span class="footer-mark" aria-hidden="true">ST</span>
+      <p>SignalTruth <span aria-hidden="true">·</span> Voluntary readings</p>
+    </footer>
+  </body>
+</html>
